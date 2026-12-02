@@ -64,6 +64,12 @@ a { color: inherit; text-decoration: none; }
 .menudia .precio { font-size: 26px; }
 
 /* Grupos y apartados */
+.temporada { margin: 22px -10px 0; padding: 4px 10px 22px; border-radius: 24px; background: radial-gradient(120% 80% at 50% 0%, rgba(212,42,38,.55), rgba(110,14,16,.35) 60%, rgba(13,11,10,0)); border: 1px solid rgba(245,197,66,.35); }
+.temporada .cab h2 { color: var(--texto); } .temporada .cuenta { color: var(--oro); }
+.temporada .tag { background: var(--rojo); color: #FFFDF5; border-color: var(--rojo); }
+.encargo { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 16px; border-radius: 14px; background: #25D366; color: #0D2B17; font-weight: 800; font-size: 16px; text-decoration: none; }
+.chips a.chip-temp { border-color: rgba(197,34,31,.8); color: #FFD9C9; background: rgba(197,34,31,.25); }
+.chips a.chip-temp.activa { background: var(--rojo); border-color: var(--rojo); color: #FFFDF5; }
 .grupo { margin: 44px 0 0; display: flex; align-items: center; gap: 12px; color: var(--oro); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
 .grupo::before, .grupo::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,66,.45)); }
 .grupo::after { transform: scaleX(-1); }
@@ -158,7 +164,7 @@ footer .borde { border: 1px solid rgba(245,197,66,.45); color: var(--oro); }
 <div><strong>La Guaira</strong><small>Bar Restaurante · Colmenar Viejo</small></div>
 <a class="llamar" href="tel:+34919472027" aria-label="Llamar al 919 47 20 27">Llamar</a>
 </div></header>
-<div class="chips"><nav aria-label="Categorías de la carta"><a href="#desayunos" data-chip="desayunos"><span aria-hidden="true">☕</span> Desayunos</a><a href="#tequenos" data-chip="tequenos"><span aria-hidden="true">🧀</span> Tequeños</a><a href="#empanadas" data-chip="empanadas"><span aria-hidden="true">🥟</span> Empanadas</a><a href="#cachapas" data-chip="cachapas"><span aria-hidden="true">🌽</span> Cachapas</a><a href="#arepas" data-chip="arepas"><span aria-hidden="true">🫓</span> Arepas</a><a href="#patacones" data-chip="patacones"><span aria-hidden="true">🍌</span> Patacones</a><a href="#platos" data-chip="platos"><span aria-hidden="true">🍲</span> Platos</a><a href="#parrillas" data-chip="parrillas"><span aria-hidden="true">🔥</span> Parrillas</a><a href="#arroces" data-chip="arroces"><span aria-hidden="true">🥘</span> Arroces</a><a href="#hamburguesas" data-chip="hamburguesas"><span aria-hidden="true">🍔</span> Hamburguesas y Pepito</a><a href="#postres" data-chip="postres"><span aria-hidden="true">🍮</span> Postres</a><a href="#bebidas" data-chip="bebidas"><span aria-hidden="true">🥤</span> Bebidas</a><a href="#licores" data-chip="licores"><span aria-hidden="true">🍺</span> Cervezas y Licores</a></nav></div>
+<div class="chips"><nav aria-label="Categorías de la carta"><a href="#navidad" data-chip="navidad" class="chip-temp"><span aria-hidden="true">🎄</span> Navidad</a><a href="#desayunos" data-chip="desayunos"><span aria-hidden="true">☕</span> Desayunos</a><a href="#tequenos" data-chip="tequenos"><span aria-hidden="true">🧀</span> Tequeños</a><a href="#empanadas" data-chip="empanadas"><span aria-hidden="true">🥟</span> Empanadas</a><a href="#cachapas" data-chip="cachapas"><span aria-hidden="true">🌽</span> Cachapas</a><a href="#arepas" data-chip="arepas"><span aria-hidden="true">🫓</span> Arepas</a><a href="#patacones" data-chip="patacones"><span aria-hidden="true">🍌</span> Patacones</a><a href="#platos" data-chip="platos"><span aria-hidden="true">🍲</span> Platos</a><a href="#parrillas" data-chip="parrillas"><span aria-hidden="true">🔥</span> Parrillas</a><a href="#arroces" data-chip="arroces"><span aria-hidden="true">🥘</span> Arroces</a><a href="#hamburguesas" data-chip="hamburguesas"><span aria-hidden="true">🍔</span> Hamburguesas y Pepito</a><a href="#postres" data-chip="postres"><span aria-hidden="true">🍮</span> Postres</a><a href="#bebidas" data-chip="bebidas"><span aria-hidden="true">🥤</span> Bebidas</a><a href="#licores" data-chip="licores"><span aria-hidden="true">🍺</span> Cervezas y Licores</a></nav></div>
 <main class="ancho">
 <div class="intro">
 <span class="sobre">Cocina venezolana</span>
@@ -166,6 +172,27 @@ footer .borde { border: 1px solid rgba(245,197,66,.45); color: var(--oro); }
 <p>Hecha al momento, como en casa. Consulta los alérgenos con nuestro equipo.</p>
 <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
+<section class="cat temporada" id="navidad" data-chip="navidad">
+<header class="cab"><h2><span aria-hidden="true">🎄</span> Especial Navidad</h2><span class="cuenta">Por encargo</span></header>
+<p class="nota">Hechos en casa, como manda la tradición. Para comer aquí o para llevar a tu mesa de Nochebuena.</p>
+<ul class="destacados fila" aria-label="Especial Navidad" tabindex="0">
+<li class="dest" data-foto data-3d="tarjeta">
+<div class="dfoto"><div class="marco"><img src="img/navidad/plato-navideno.webp" alt="Plato navideño venezolano de La Guaira: pernil con salsa, hallaca, ensalada de gallina y pan de jamón" loading="lazy" decoding="async" width="900" height="600" data-par onerror="this.closest('[data-foto]').classList.add('sin-foto');this.remove()"></div><span class="vacio" aria-hidden="true">🎄</span></div>
+<div class="dtxt">
+<div class="linea"><h4>Plato Navideño</h4><span class="precio">25,00&nbsp;€</span></div>
+<p>Pernil horneado con su salsa, hallaca, ensalada de gallina y pan de jamón.</p><div class="tags"><span class="tag ">El plato completo</span></div>
+</div>
+</li>
+<li class="dest" data-foto data-3d="tarjeta">
+<div class="dfoto"><div class="marco"><img src="img/navidad/pan-de-jamon.webp" alt="Pan de jamón venezolano relleno de jamón, aceitunas y pasas, de La Guaira" loading="lazy" decoding="async" width="900" height="600" data-par onerror="this.closest('[data-foto]').classList.add('sin-foto');this.remove()"></div><span class="vacio" aria-hidden="true">🎄</span></div>
+<div class="dtxt">
+<div class="linea"><h4>Pan de jamón</h4><span class="precio">23,00&nbsp;€</span></div>
+<p>Relleno de jamón, aceitunas y pasas, recién horneado. Perfecto para compartir en Navidad.</p><div class="tags"><span class="tag ">Para compartir</span></div>
+</div>
+</li>
+</ul>
+<a class="encargo" href="https://api.whatsapp.com/send?phone=34643128808&amp;text=Hola%2C%20quiero%20hacer%20un%20encargo%20de%20Navidad" target="_blank" rel="noopener noreferrer">Encargar por WhatsApp · 643 12 88 08</a>
+</section>
 <div class="menudia">
 <div><small>Lunes a viernes al mediodía</small><b>Menú del día</b><p>Primero, bebida y postre o café. Varía según el día: ¡pregúntanos!</p></div>
 <span class="precio">12,50&nbsp;€</span>

@@ -73,6 +73,9 @@ fs.writeFileSync(htmlFile, html.replace(/\r?\n/g, NL));
 const total = carta.paneles.reduce((n, c) => n + c.platos.length, 0);
 console.log(`Carta generada: ${carta.pestanas.length} pestañas, ${carta.paneles.length} paneles, ${total} platos.`);
 
+// Especial de temporada (Navidad) en la portada y en la carta: carta.json → temporada
+require('./generar-navidad.js');
+
 // La carta para móvil (carta.html) sale de los mismos datos: se regenera siempre a la vez.
 require('./generar-carta-movil.js');
 // Páginas para Google (arepas, desayunos, menú del día): mismos datos y precios.

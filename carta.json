@@ -1,5 +1,34 @@
 {
   "_instrucciones": "Carta completa de La Guaira. Para cambiar un precio o añadir un plato, edita este archivo y ejecuta: node scripts/generar-carta.js (regenera las pestañas y los paneles de la carta en code.html). Los platos con foto están como tarjetas en code.html y no se repiten aquí.",
+  "temporada": {
+    "activa": true,
+    "_nota": "Especial de temporada: sale en la portada (sección #navidad), en la carta de la web y en /carta. Para quitarlo cuando acabe la Navidad, pon activa: false y ejecuta node scripts/generar-carta.js",
+    "id": "navidad",
+    "emoji": "🎄",
+    "sobre": "Especial Navidad",
+    "titulo": "Sabores de la Navidad venezolana",
+    "texto": "Hechos en casa, como manda la tradición. Para comer aquí o para llevar a tu mesa de Nochebuena.",
+    "productos": [
+      {
+        "nombre": "Plato Navideño",
+        "precio": "25,00€",
+        "detalle": "Pernil horneado con su salsa, hallaca, ensalada de gallina y pan de jamón.",
+        "foto": "img/navidad/plato-navideno.jpg",
+        "alt": "Plato navideño venezolano de La Guaira: pernil con salsa, hallaca, ensalada de gallina y pan de jamón",
+        "etiqueta": "El plato completo",
+        "whatsapp": "Hola, quiero encargar el Plato Navideño (25€)"
+      },
+      {
+        "nombre": "Pan de jamón",
+        "precio": "23,00€",
+        "detalle": "Relleno de jamón, aceitunas y pasas, recién horneado. Perfecto para compartir en Navidad.",
+        "foto": "img/navidad/pan-de-jamon.jpg",
+        "alt": "Pan de jamón venezolano relleno de jamón, aceitunas y pasas, de La Guaira",
+        "etiqueta": "Para compartir",
+        "whatsapp": "Hola, quiero encargar un Pan de jamón (23€)"
+      }
+    ]
+  },
   "pestanas": [
     { "id": "all", "label": "Todos los Platos" },
     { "id": "desayunos", "label": "☕ Desayunos" },

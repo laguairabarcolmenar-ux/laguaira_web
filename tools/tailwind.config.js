@@ -92,6 +92,6 @@ const cfg = {
       }
     }
   };
-cfg.content = ['../code.html', '../scripts/generar-carta.js'];
+cfg.content = ['../code.html', '../scripts/generar-carta.js', '../scripts/generar-navidad.js'];
 cfg.plugins = [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')];
 module.exports = cfg;

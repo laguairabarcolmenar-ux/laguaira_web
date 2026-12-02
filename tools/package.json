@@ -5,6 +5,7 @@
   "devDependencies": {
     "@tailwindcss/container-queries": "0.1.1",
     "@tailwindcss/forms": "0.5.9",
+    "puppeteer-core": "^23.11.1",
     "sharp": "0.33.5",
     "tailwindcss": "3.4.17"
   }

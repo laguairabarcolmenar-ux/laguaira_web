@@ -113,8 +113,21 @@ ${c.bloques.map(b => bloque(b, c)).join('\n')}
 </section>`;
 };
 
+// Especial de temporada (carta.json → temporada): bloque arriba de la carta y primer chip
+const temp = carta.temporada && carta.temporada.activa ? carta.temporada : null;
+const waTemp = t => 'https://api.whatsapp.com/send?phone=34643128808&amp;text=' + encodeURIComponent(t);
+const bloqueTemporada = !temp ? '' : `<section class="cat temporada" id="${esc(temp.id)}" data-chip="${esc(temp.id)}">
+<header class="cab"><h2><span aria-hidden="true">${temp.emoji}</span> ${esc(temp.sobre)}</h2><span class="cuenta">Por encargo</span></header>
+<p class="nota">${esc(temp.texto)}</p>
+<ul class="destacados${temp.productos.length > 1 ? ' fila' : ''}" aria-label="${esc(temp.sobre)}"${temp.productos.length > 1 ? ' tabindex="0"' : ''}>
+${temp.productos.map(p => destacado({ ...p, etiquetas: p.etiqueta ? [p.etiqueta] : [] }, { emoji: temp.emoji })).join('\n')}
+</ul>
+<a class="encargo" href="${waTemp('Hola, quiero hacer un encargo de Navidad')}" target="_blank" rel="noopener noreferrer">Encargar por WhatsApp · 643 12 88 08</a>
+</section>`;
+
 const existe = id => pestanas.some(p => p.id === id) && categoria(id).bloques.length;
-const chips = grupos.flatMap(g => g.ids.filter(existe)).map(id => `<a href="#${id}" data-chip="${id}"><span aria-hidden="true">${emoji(id)}</span> ${esc(etiqueta(id))}</a>`).join('');
+const chips = (temp ? `<a href="#${esc(temp.id)}" data-chip="${esc(temp.id)}" class="chip-temp"><span aria-hidden="true">${temp.emoji}</span> Navidad</a>` : '')
+  + grupos.flatMap(g => g.ids.filter(existe)).map(id => `<a href="#${id}" data-chip="${id}"><span aria-hidden="true">${emoji(id)}</span> ${esc(etiqueta(id))}</a>`).join('');
 const cuerpo = grupos.map(g => {
   const ids = g.ids.filter(existe);
   return ids.length ? `<div class="grupo"><span>${esc(g.titulo)}</span></div>\n${ids.map(seccion).join('\n')}` : '';
@@ -187,6 +200,12 @@ a { color: inherit; text-decoration: none; }
 .menudia .precio { font-size: 26px; }
 
 /* Grupos y apartados */
+.temporada { margin: 22px -10px 0; padding: 4px 10px 22px; border-radius: 24px; background: radial-gradient(120% 80% at 50% 0%, rgba(212,42,38,.55), rgba(110,14,16,.35) 60%, rgba(13,11,10,0)); border: 1px solid rgba(245,197,66,.35); }
+.temporada .cab h2 { color: var(--texto); } .temporada .cuenta { color: var(--oro); }
+.temporada .tag { background: var(--rojo); color: #FFFDF5; border-color: var(--rojo); }
+.encargo { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 16px; border-radius: 14px; background: #25D366; color: #0D2B17; font-weight: 800; font-size: 16px; text-decoration: none; }
+.chips a.chip-temp { border-color: rgba(197,34,31,.8); color: #FFD9C9; background: rgba(197,34,31,.25); }
+.chips a.chip-temp.activa { background: var(--rojo); border-color: var(--rojo); color: #FFFDF5; }
 .grupo { margin: 44px 0 0; display: flex; align-items: center; gap: 12px; color: var(--oro); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
 .grupo::before, .grupo::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,197,66,.45)); }
 .grupo::after { transform: scaleX(-1); }
@@ -289,6 +308,7 @@ footer .borde { border: 1px solid rgba(245,197,66,.45); color: var(--oro); }
 <p>Hecha al momento, como en casa. Consulta los alérgenos con nuestro equipo.</p>
 <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
+${bloqueTemporada}
 <div class="menudia">
 <div><small>Lunes a viernes al mediodía</small><b>Menú del día</b><p>${esc(menuDia.detalle)}</p></div>
 <span class="precio">${precio(menuDia.precio)}</span>
