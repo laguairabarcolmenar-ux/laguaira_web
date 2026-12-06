@@ -147,7 +147,7 @@ const apartado = s => `<section class="cat${s.imagen ? ' con-foto' : ''}">
   <div class="hero"><div class="monte"></div><div class="mar"></div>
     <img src="${img('logo.png')}" alt=""><h1>Nuestra<br>Carta</h1></div>
   <div class="ola"></div>
-  <div class="info"><span><b>Av. de América, 9 · Colmenar Viejo</b> · Reservas y pedidos: <b>919 47 20 27</b></span><span>L–V 8:00–23:00 · S–D 9:00–0:00</span></div>
+  <div class="info"><span><b>Av. de América, 9 · Colmenar Viejo</b> · Reservas y pedidos: <b>919 47 20 27</b></span><span>L–V 8:00–23:00 · S–D 9:00–23:00</span></div>
   <div class="menudia">
     <div><h2><span>Menú del Día</span><em class="tag">${esc(menuDia.horario)}</em></h2><p>${esc(menuDia.detalle)}</p></div>
     <div class="big">${esc(menuDia.precio)}</div>

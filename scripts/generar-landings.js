@@ -210,7 +210,7 @@ ${p.cuerpo()}
 <h2>Dónde estamos</h2>
 <div class="info">
 <div><b>Dirección</b>Avenida de América, 9<br>28770 Colmenar Viejo (Madrid)<br><a href="${MAPS}" target="_blank" rel="noopener noreferrer">Cómo llegar →</a></div>
-<div><b>Horario</b>Lunes a viernes: 8:00 – 23:00<br>Sábados y domingos: 9:00 – 0:00</div>
+<div><b>Horario</b>Lunes a viernes: 8:00 – 23:00<br>Sábados y domingos: 9:00 – 23:00</div>
 <div><b>Opiniones</b>5,0 ★ en Google<br><a href="${RESENAS}" target="_blank" rel="noopener noreferrer">Ver opiniones →</a></div>
 </div>
 <h2>Preguntas frecuentes</h2>

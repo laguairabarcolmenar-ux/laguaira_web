@@ -317,7 +317,7 @@ ${cuerpo}
 </main>
 <footer><div class="ancho">
 <p><strong>La Guaira Bar Restaurante</strong><br>Av. de América, 9 · 28770 Colmenar Viejo, Madrid</p>
-<p>Lunes a viernes de 8:00 a 23:00 · Sábados y domingos de 9:00 a 0:00</p>
+<p>Lunes a viernes de 8:00 a 23:00 · Sábados y domingos de 9:00 a 23:00</p>
 <p>Precios con IVA incluido. Las arepas son de maíz, sin gluten.</p>
 <div class="acciones"><a class="oro" href="tel:+34919472027">Llamar 919 47 20 27</a><a class="borde" href="/">Ver la web y reservar</a></div>
 </div></footer>
