@@ -4,3 +4,4 @@
 .vercel
 .env*
 tools/node_modules/
+scripts/flyers/*.html
